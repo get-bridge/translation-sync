@@ -9,8 +9,6 @@ Github Packages.
 
 ## Usage
 
-### With OIDC (default)
-
 OIDC is enabled by default — just add `permissions: id-token: write` to your job:
 
 ```yaml
@@ -29,28 +27,6 @@ steps:
     with:
       config: src/i18n/sync.json
     env:
-      NODE_AUTH_TOKEN: ${{ secrets.GIT_HUB_PACKAGES_TOKEN }}
-```
-
-### With static credentials (legacy)
-
-To use static credentials instead of OIDC, set `role-to-assume` to an empty string:
-
-```yaml
-steps:
-  - uses: actions/setup-node@v4
-    with:
-      node-version-file: '.nvmrc'
-      scope: '@get-bridge'
-      registry-url: https://npm.pkg.github.com
-
-  - uses: get-bridge/translation-sync@v2
-    with:
-      config: src/i18n/sync.json
-      role-to-assume: ''
-    env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.BRIDGE_TRANSLATIONS_AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.BRIDGE_TRANSLATIONS_AWS_SECRET_ACCESS_KEY }}
       NODE_AUTH_TOKEN: ${{ secrets.GIT_HUB_PACKAGES_TOKEN }}
 ```
 
